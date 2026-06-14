@@ -24,10 +24,10 @@ tool.Name = "Awakening"
 tool.RequiresHandle = false
 tool.Parent = backpack
 
--- CREATE REMOTE EVENT FOR REPLICATION
+-- FIX: Create RemoteEvent in ReplicatedStorage (accessible to all clients)
 local remoteEvent = Instance.new("RemoteEvent")
 remoteEvent.Name = "CharaAnimationEvent"
-remoteEvent.Parent = game.ServerScriptService
+remoteEvent.Parent = game:GetService("ReplicatedStorage")
 
 local assets = game:GetObjects(getcustomasset("CHARA.rbxmx"))[1]
 local cameraModel = assets:WaitForChild("Camera")
@@ -496,7 +496,7 @@ tool.Activated:Connect(function()
 	
 	hrp.Anchored = true
 	
-	-- BROADCAST TO ALL PLAYERS
+	-- FIX: Fire to all clients so they see the animation
 	remoteEvent:FireAllClients(character, isSpecial)
 	
 	cameraModel:PivotTo(hrp.CFrame)
@@ -603,9 +603,9 @@ tool.Activated:Connect(function()
 		end)
 		
 		task.delay(6, function()
-			CreateDialogue({{Text = "Imm...", TypeSpeed = 0.05, Bold = false, Italic = true, TextStrokeColor = Color3.new(0,0,0), HigherUp = false, Shake = {Enabled = true, Intensity = 4, Lifetime = 0.4}, Color = {Keypoints = {{Time = 0, Value = Color3.new(1, 0, 0)}, {Time = 1, Value = Color3.new(1, 0, 0)}}}}}, player.Name)
+			CreateDialogue({{Text = "Imm...", TypeSpeed = 0.05, Bold = false, Italic = true, TextStrokeColor = Color3.new(0,0,0), HigherUp = false, Shake = {Enabled = true, Intensity = 4, Lifetime = 0.4}, Color = {Keypoints = {ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 255, 255)), ColorSequenceKeypoint.new(1, Color3.fromRGB(255, 255, 255))}}}})
 			task.delay(1, function()
-				CreateDialogue({{Text = "Baaaaaaacck~", TypeSpeed = 0.06, Bold = false, Italic = false, TextStrokeColor = Color3.new(0,0,0), HigherUp = true, Shake = {Enabled = true, Intensity = 1, Lifetime = 0.3}, Color = {Keypoints = {{Time = 0, Value = Color3.new(1, 0, 0)}, {Time = 1, Value = Color3.new(1, 0, 0)}}}}}, player.Name)
+				CreateDialogue({{Text = "Baaaaaaacck~", TypeSpeed = 0.06, Bold = false, Italic = false, TextStrokeColor = Color3.new(0,0,0), HigherUp = true, Shake = {Enabled = true, Intensity = 1, Lifetime = 0.3}, Color = {Keypoints = {ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 0, 0)), ColorSequenceKeypoint.new(1, Color3.fromRGB(255, 0, 0))}}}})
 			end)
 		end)
 	else
@@ -630,12 +630,12 @@ tool.Activated:Connect(function()
 		task.delay(2.7, function() TweenService:Create(charaImage, TweenInfo.new(0.5), {ImageTransparency = 0}):Play() end)
 		task.delay(10.5, function() TweenService:Create(charaImage, TweenInfo.new(0.5), {ImageTransparency = 1}):Play() end)
 		
-		task.delay(4, function() CreateDialogue({{Text = "Since", TypeSpeed = 0.03, Bold = false, Italic = false, TextStrokeColor = Color3.new(0,0,0), HigherUp = false, Shake = {Enabled = true, Intensity = 2, Lifetime = 0.3}, Color = {Keypoints = {{Time = 0, Value = Color3.new(1, 0, 0)}, {Time = 1, Value = Color3.new(1, 0, 0)}}}}}, player.Name)
-		task.delay(4.6, function() CreateDialogue({{Text = "WHEN", TypeSpeed = 0.03, Bold = true, Italic = false, TextStrokeColor = Color3.new(0,0,0), HigherUp = true, Shake = {Enabled = true, Intensity = 3, Lifetime = 0.4}, Color = {Keypoints = {{Time = 0, Value = Color3.new(1, 0, 0)}, {Time = 1, Value = Color3.new(1, 0, 0)}}}}}, player.Name)
-		task.delay(5, function() CreateDialogue({{Text = "Were you the one in control??", TypeSpeed = 0.05, Bold = false, Italic = false, TextStrokeColor = Color3.new(0,0,0), HigherUp = false, Shake = {Enabled = true, Intensity = 2, Lifetime = 0.3}, Color = {Keypoints = {{Time = 0, Value = Color3.new(1, 0, 0)}, {Time = 1, Value = Color3.new(1, 0, 0)}}}}}, player.Name)
+		task.delay(4, function() CreateDialogue({{Text = "Since", TypeSpeed = 0.03, Bold = false, Italic = false, TextStrokeColor = Color3.new(0,0,0), HigherUp = false, Shake = {Enabled = true, Intensity = 2, Lifetime = 0.2}, Color = {Keypoints = {ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 255, 255)), ColorSequenceKeypoint.new(1, Color3.fromRGB(255, 255, 255))}}}})
+		task.delay(4.6, function() CreateDialogue({{Text = "WHEN", TypeSpeed = 0.03, Bold = true, Italic = false, TextStrokeColor = Color3.new(0,0,0), HigherUp = true, Shake = {Enabled = true, Intensity = 3, Lifetime = 0.3}, Color = {Keypoints = {ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 0, 0)), ColorSequenceKeypoint.new(1, Color3.fromRGB(255, 0, 0))}}}})
+		task.delay(5, function() CreateDialogue({{Text = "Were you the one in control??", TypeSpeed = 0.05, Bold = false, Italic = false, TextStrokeColor = Color3.new(0,0,0), HigherUp = false, Shake = {Enabled = true, Intensity = 2, Lifetime = 0.25}, Color = {Keypoints = {ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 255, 255)), ColorSequenceKeypoint.new(1, Color3.fromRGB(255, 255, 255))}}}})
 		task.delay(15.5, function()
-			CreateDialogue({{Text = "Now, partner.", TypeSpeed = 0.05, Bold = false, Italic = true, TextStrokeColor = Color3.new(0,0,0), HigherUp = false, Shake = {Enabled = false}, Color = {Keypoints = {{Time = 0, Value = Color3.new(1, 0, 0)}, {Time = 1, Value = Color3.new(1, 0, 0)}}}}}, player.Name)
-			task.delay(3.2, function() CreateDialogue({{Text = "Let us send this world back into the abyss.", TypeSpeed = 0.06, Bold = true, Italic = false, TextStrokeColor = Color3.new(0,0,0), HigherUp = false, Shake = {Enabled = true, Intensity = 2, Lifetime = 0.3}, Color = {Keypoints = {{Time = 0, Value = Color3.new(1, 0, 0)}, {Time = 1, Value = Color3.new(1, 0, 0)}}}}}, player.Name)
+			CreateDialogue({{Text = "Now, partner.", TypeSpeed = 0.05, Bold = false, Italic = true, TextStrokeColor = Color3.new(0,0,0), HigherUp = false, Shake = {Enabled = false}, Color = {Keypoints = {ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 255, 255)), ColorSequenceKeypoint.new(1, Color3.fromRGB(255, 255, 255))}}}})
+			task.delay(3.2, function() CreateDialogue({{Text = "Let us send this world back into the abyss.", TypeSpeed = 0.06, Bold = true, Italic = false, TextStrokeColor = Color3.new(0,0,0), HigherUp = true, Shake = {Enabled = true, Intensity = 2, Lifetime = 0.3}, Color = {Keypoints = {ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 0, 0)), ColorSequenceKeypoint.new(1, Color3.fromRGB(255, 0, 0))}}}})
 			end)
 		end)
 		
@@ -730,7 +730,7 @@ tool.Activated:Connect(function()
 		task.delay(1, function() screenGui:Destroy() end)
 		
 		atonementTool.Parent = backpack
-loadstring(game:HttpGet("https://raw.githubusercontent.com/ian49972/SCRIPTS/refs/heads/main/Reset"))()
+		loadstring(game:HttpGet("https://raw.githubusercontent.com/ian49972/SCRIPTS/refs/heads/main/Reset"))()
 	end)
 end)
 
@@ -911,8 +911,9 @@ atonementTool.Activated:Connect(function()
 	end)
 end)
 
--- LISTEN FOR OTHER PLAYERS' ANIMATIONS AND REPLICATE
-remoteEvent.OnClientEvent:Connect(function(targetChar, isSpecial)
+-- FIX: LISTEN FOR REMOTE EVENT IN REPLICATEDSERVICE
+local remoteEventRef = game:GetService("ReplicatedStorage"):WaitForChild("CharaAnimationEvent")
+remoteEventRef.OnClientEvent:Connect(function(targetChar, isSpecial)
 	if targetChar and targetChar.Parent then
 		PlayAnimationOnCharacter(targetChar, isSpecial)
 	end
